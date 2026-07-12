@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Elite Show Heifer Raising · WDE & Royal Resource</title>
+  <meta name="description" content="World-class show heifer raising from national-level winners at World Dairy Expo and the Royal Winter Fair — podcasts, articles, journals, and an elite playbook." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #101612;
+      --field: #162019;
+      --panel: #1c2a22;
+      --panel-2: #24352b;
+      --line: #345040;
+      --mist: #c7d4cb;
+      --paper: #eef3ee;
+      --brass: #c9a24a;
+      --clover: #6fa87a;
+      --warn: #d4a574;
+      --max: 1080px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Source Sans 3", system-ui, sans-serif;
+      color: var(--paper);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, #243d2e 0%, transparent 55%),
+        radial-gradient(900px 500px at 100% 0%, #2a2418 0%, transparent 45%),
+        linear-gradient(180deg, var(--ink), var(--field) 40%, #0d1410);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    a { color: var(--brass); }
+    a:hover { color: #e0c06a; }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 2.25rem 0 4rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brass);
+      border: 1px solid #6d5730;
+      background: #2a2416;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      line-height: 1.15;
+      margin: 0 0 0.75rem;
+      max-width: 18ch;
+    }
+
+    .lede {
+      color: var(--mist);
+      max-width: 46rem;
+      font-size: 1.05rem;
+      margin: 0 0 1.75rem;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      padding: 0.75rem 0;
+      background: linear-gradient(180deg, rgba(16,22,18,0.96), rgba(16,22,18,0.88) 70%, transparent);
+      backdrop-filter: blur(8px);
+    }
+
+    .tab {
+      font: inherit;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--mist);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+    }
+    .tab[aria-selected="true"] {
+      background: #2f4a37;
+      border-color: var(--clover);
+      color: var(--paper);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    h2 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.55rem;
+      margin: 0 0 0.75rem;
+      font-weight: 700;
+    }
+    h3 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.15rem;
+      margin: 1.5rem 0 0.5rem;
+      font-weight: 700;
+    }
+
+    .callout {
+      border: 1px solid #6a4e28;
+      background: #2a2216;
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+      margin: 0 0 1.25rem;
+    }
+    .callout.warn { border-color: #7a5a35; background: #2c2418; }
+    .callout.info { border-color: #3d5f48; background: #1a2a20; }
+    .callout strong { color: var(--brass); display: block; margin-bottom: 0.25rem; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin: 0 0 1.5rem;
+    }
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.9rem;
+    }
+    .stat b {
+      display: block;
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.35rem;
+      color: var(--brass);
+    }
+    .stat span { color: var(--mist); font-size: 0.85rem; }
+
+    .grid-2, .grid-3 {
+      display: grid;
+      gap: 1rem;
+      margin: 0 0 1.25rem;
+    }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+    }
+    .card h3 { margin-top: 0; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      margin: 0 0 1.25rem;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.7rem 0.8rem;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th {
+      background: var(--panel-2);
+      color: var(--mist);
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:last-child td { border-bottom: 0; }
+    tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+
+    .quote {
+      border-left: 3px solid var(--brass);
+      padding-left: 0.9rem;
+      color: var(--mist);
+      margin: 0.75rem 0;
+    }
+
+    footer {
+      margin-top: 2rem;
+      color: #8aa193;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 800px) {
+      .stats, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      table { display: block; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="eyebrow">World Dairy Expo · Royal Winter Fair · All-American</div>
+    <h1>Elite Show Heifer Raising</h1>
+    <p class="lede">
+      Not generic heifer raising. Practices, interviews, and science from people and programs that
+      have won or placed at national level — Madison, Toronto, All-American / All-Canadian — plus
+      the journal standards those barns actually hit.
+    </p>
+
+    <nav class="tabs" role="tablist" aria-label="Resource sections">
+      <button class="tab" role="tab" aria-selected="true" data-tab="playbook">Elite Playbook</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="voices">Who Said It</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="podcasts">Podcasts</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="articles">Articles</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="journals">Journals</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="calendar">Season Clock</button>
+    </nav>
+
+    <!-- PLAYBOOK -->
+    <section id="playbook" class="panel active" role="tabpanel">
+      <div class="callout warn">
+        <strong>The elite filter</strong>
+        Fitting is the last 5%. National winners treat maternity → yearling as one connected system.
+        If she gets sick in week one, you do not get that frame back by October.
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b>0–2 hr</b><span>Colostrum window</span></div>
+        <div class="stat"><b>≥25 g/L</b><span>Serum IgG target</span></div>
+        <div class="stat"><b>3.0–3.5</b><span>BCS show target</span></div>
+        <div class="stat"><b>≤1.5 in</b><span>CA topline hair max</span></div>
+      </div>
+
+      <h2>1. Maternity decides the class</h2>
+      <p style="color:var(--mist);font-size:0.95rem">Source synthesis: Bullvine elite-circuit management citing Godden / Morrill colostrum literature + Lombard 2020 JDS consensus.</p>
+      <table>
+        <thead><tr><th>Decision</th><th>Elite target</th><th>Why it matters at Madison / Royal</th></tr></thead>
+        <tbody>
+          <tr><td>Brix on colostrum</td><td>&gt;22% (~≥50 g/L IgG)</td><td>Bank or replacer if short — no guessing</td></tr>
+          <tr><td>First feed timing</td><td>Within 2 hours of birth</td><td>~28% lower serum IgG if delayed to ~6 hr</td></tr>
+          <tr><td>Volume</td><td>4 L (or 10% BW) + 2 L by 12 hr</td><td>Tube beats a slow bottle that burns the window</td></tr>
+          <tr><td>Calf serum IgG 24–48 hr</td><td>≥25 g/L excellent; herd ≥40% in excellent</td><td>Morbidity stalls growth you never recover</td></tr>
+        </tbody>
+      </table>
+
+      <h2>2. Feed like an athlete — not a commercial replacement</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Reyncrest (Tyler Reynolds) — WDE / All-American</h3>
+          <p>Stick to one concentrate system; weigh feed every feeding; 20% protein starter; add 40% protein pellet <em>with</em> concentrate (do not pull concentrate — heifers go backward).</p>
+          <p style="color:var(--mist)">Spring calves → protein earlier to shed baby fat. Fall calves → more time to monitor. Leave a good one home from small shows if she needs more time for fall nationals.</p>
+          <p>Rib: long-stem grass / timothy — not soft alfalfa. Straw mixed in if over condition. Night turnout only in heat; dirt lots beat lush grass for coat + condition control.</p>
+        </div>
+        <div class="card">
+          <h3>Triple-T · Benbie · Charlyn · Knowlesmere (Cowsmo)</h3>
+          <p><strong>Triple-T</strong> (Royal Jr Champion Luckylady): individual diets year-round, free-choice hay; push growth off-season; string on the money for fall; June–Oct rinse/wash daily, late summer 2×/day on fall prospects.</p>
+          <p style="color:var(--mist)"><strong>Benbie</strong> (SK): group by condition 2 mo pre-show; long-stem brome/timothy; restrict water 2×/day in last 2 weeks for rib + show schedule practice.</p>
+          <p><strong>Charlyn</strong> (Royal Jersey Jr Premier Breeder): group by BCS as season nears; straw + high-protein for older soft heifers; feet 2 mo + 2 wk pre-show.</p>
+          <p style="color:var(--mist)"><strong>Knowlesmere</strong> (UK Dairy Expo Jr Champions): ad-lib straw + 18% grain by condition — modern heifer need not be a monster; watch excess protein for future udders.</p>
+        </div>
+      </div>
+
+      <h2>3. Silhouette, fill, and the yearling leak</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Morning vs evening silhouette</h3>
+          <p>A working rumen empties overnight. Walk her before grain and after full feed. If she looks identical at 6 a.m. and 6 p.m., suspect chronic fill (high uNDF forage) — not true depth of rib.</p>
+        </div>
+        <div class="card">
+          <h3>Yearling stretch</h3>
+          <p>Same ration that built frame at 8 mo lays fat at 12 mo as protein need drops relative to BW (NASEM 2021). Over-conditioned yearlings risk mammary fat pad before she ever milks — and mammary dominates the cow scorecard later.</p>
+        </div>
+      </div>
+      <div class="callout info">
+        <strong>Jersey vs Holstein trap</strong>
+        Jerseys convert harder — same pen/ration as Holsteins and they get fat first. Group by metabolic stage (≈7-mo Jersey ≈ 10-mo Holstein), not calendar age. Fat Jerseys → soft udders at freshening → ring death at 2 years.
+      </div>
+
+      <h2>4. What national judges reward in heifers</h2>
+      <p style="color:var(--mist)"><strong>Brian Carscadden</strong> (Semex; Royal / WDE judge): good before big. Balance, comfortable locomotion, correct rump, adequate strength. Narrow muzzle / chest / weak barrel = lose. Tie-break: rump + foot/leg.</p>
+      <p><strong>Holstein Canada Journey to the Ring:</strong> style + head carriage, dairy character / long neck / flat bone, free walk + heel/pastern, blended shoulder, well-grown, deep open rib, long wide correct rump, strong topline with uphill walk. Avoid over-conditioned or small/style-less heifers.</p>
+
+      <h2>5. Hair, feet, monitoring — national string habits</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Hair</h3>
+          <p>Wash 2×/week; rinse other evenings. Train topline wet → dry straight. Canada ethics: topline ≤1.5". Opsal-JH (2024 WDE Brown Swiss Premier Breeder/Exhibitor Heifer Show): each animal is its own athlete.</p>
+        </div>
+        <div class="card">
+          <h3>Feet &amp; health</h3>
+          <p>Charlyn: trim ~8 weeks and ~2 weeks pre-show. Petitclerc (Royal 2025): rumen bolus caught rising temp / falling rumination 12–18 hr before visible illness — protected a Winter Yearling that placed 2nd + Best B&amp;O.</p>
+        </div>
+        <div class="card">
+          <h3>Records</h3>
+          <p>Monthly weight + wither height + BCS (same person; target 3.0–3.5). Outside eye every few weeks. Genomic Feed Efficiency: high-FE heifers fatten on “normal” volume — segment rations when you can.</p>
+        </div>
+      </div>
+
+      <h3>Hard truths from people who have banners</h3>
+      <p class="quote">“Elite programs start nine months before the calf is born. If you make a misstep, she doesn’t get to be great.” — Jim Ostrom (Farmshine / WDE Red &amp; White context)</p>
+      <p class="quote">“We treat each animal as if they are their own individual athlete.” — Hayleigh Opsal (Opsal-JH, 2024 WDE)</p>
+      <p class="quote">“They need to be good before they can be big.” — Brian Carscadden, Semex</p>
+    </section>
+
+    <!-- VOICES -->
+    <section id="voices" class="panel" role="tabpanel">
+      <p style="color:var(--mist)">Credibility filter: national hardware, premier banners, or official judging at Royal / WDE.</p>
+      <table>
+        <thead><tr><th>Name / program</th><th>National cred</th><th>What to steal</th></tr></thead>
+        <tbody>
+          <tr><td>Tyler &amp; Kelly Reynolds — Reyncrest, NY</td><td>WDE winners + All-Americans</td><td>Weighed feed, protein-on-concentrate, grass hay for rib, night turnout</td></tr>
+          <tr><td>Nathan &amp; Jenny Thomas — Triple-T, OH</td><td>Royal Jr Champion; Expo / Royal R&amp;W banners</td><td>Individual diets; fall-first calendar; aggressive summer rinse</td></tr>
+          <tr><td>Joey &amp; Hayleigh Opsal — Opsal-JH</td><td>2024 WDE Brown Swiss Premier Breeder &amp; Exhibitor of Heifer Show</td><td>Athlete-by-athlete diet; multi-breed fitting discipline</td></tr>
+          <tr><td>Ferme Petitclerc / Fortale — QC</td><td>Royal heifer placings (Lambda Sky 2nd Winter Yrlg + B&amp;O)</td><td>Instrument string health pre-haul; treat on data</td></tr>
+          <tr><td>Jon &amp; Sandy Kingdon — Charlyn Farms, ON</td><td>Royal Jersey Jr Premier Breeder; 40+ All-Can/AA nominees</td><td>Condition grouping; foot trim cadence</td></tr>
+          <tr><td>Ian &amp; Nicole Crosbie — Benbie, SK</td><td>Western Jr Champions; All-Western heifer wins</td><td>Condition pens 2 mo out; water schedule rehearsal</td></tr>
+          <tr><td>Jeff Butler — Butlerview</td><td>Multi-decade Expo / national string</td><td>Partnerships, monitoring tech, long-game development</td></tr>
+          <tr><td>Brian Carscadden — Semex</td><td>Royal &amp; WDE judge; sire analyst</td><td>Heifer priorities: balance, F&amp;L, rump</td></tr>
+          <tr><td>Matt Sloan — fitter</td><td>Dairy Show (WDE podcast) fitting episode</td><td>National fitting / grooming expectations</td></tr>
+          <tr><td>Holstein Canada judges panel</td><td>Journey to the Ring / Leading to Win</td><td>Official Canadian national standards</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- PODCASTS -->
+    <section id="podcasts" class="panel" role="tabpanel">
+      <h2>Must-listen stack</h2>
+      <table>
+        <thead><tr><th>Episode</th><th>Why elite</th><th>Link</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>The Dairy Show (WDE) — Fitting and Grooming · Matt Sloan</td>
+            <td>Official Expo podcast; national fitter standards</td>
+            <td><a href="https://thedairyshow.podbean.com/e/fitting-and-grooming-dairy-cattle/" target="_blank" rel="noopener">Podbean</a></td>
+          </tr>
+          <tr>
+            <td>The Dairy Show — Jenny Thomas on Michael Heath / fitting legacy</td>
+            <td>Triple-T / Heath circle; Expo fitting culture</td>
+            <td><a href="https://thedairyshow.podbean.com/" target="_blank" rel="noopener">Archive</a></td>
+          </tr>
+          <tr>
+            <td>Uplevel Dairy #270 — Showbox Stories: Jeff Butler, Butlerview</td>
+            <td>Recorded at WDE; string development + monitoring</td>
+            <td><a href="https://www.youtube.com/watch?v=GtERtxNcM9I" target="_blank" rel="noopener">YouTube</a></td>
+          </tr>
+          <tr>
+            <td>The Bullvine E97 — Feed to Win</td>
+            <td>Stage-based show heifer nutrition</td>
+            <td><a href="https://rss.com/podcasts/the-bullvine/1812137/" target="_blank" rel="noopener">RSS.com</a></td>
+          </tr>
+          <tr>
+            <td>The Bullvine — Maternity Pen, Not Fitting Chute</td>
+            <td>Colostrum → class outcome framing</td>
+            <td><a href="https://www.thebullvine.com/management/why-your-show-heifer-development-program-starts-in-the-maternity-pen-not-the-fitting-chute-the-28-igg-gap-that-decides-the-class/" target="_blank" rel="noopener">Article</a></td>
+          </tr>
+          <tr>
+            <td>The Bullvine E137 — Sires to Breed the Next WDE Grand Champion</td>
+            <td>Genetics feeding the Madison pipeline</td>
+            <td><a href="https://rss.com/podcasts/the-bullvine/1865649/" target="_blank" rel="noopener">RSS.com</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="callout info">
+        <strong>Also follow</strong>
+        The Dairy Show full archive for “Just Talking Cows,” judging on colored shavings, and caretaker interviews. Cowsmo video coverage of WDE &amp; Royal heifer shows for live ring standards.
+      </div>
+    </section>
+
+    <!-- ARTICLES -->
+    <section id="articles" class="panel" role="tabpanel">
+      <h2>Primary field articles (elite voices)</h2>
+      <table>
+        <thead><tr><th>Article</th><th>Elite angle</th><th>Link</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Super-charge your show heifer’s growth — Progressive Dairy</td>
+            <td>Reyncrest feeding + rib + turnout</td>
+            <td><a href="https://www.agproud.com/articles/37972-leading-the-way-how-to-super-charge-your-show-heifer-s-growth" target="_blank" rel="noopener">Ag Proud</a></td>
+          </tr>
+          <tr>
+            <td>Keeping Show Heifers in Shape for Spring — Cowsmo</td>
+            <td>Triple-T, Benbie, Charlyn, Knowlesmere panel</td>
+            <td><a href="https://cowsmo.com/articles/keeping-your-show-heifers-in-shape-for-spring/" target="_blank" rel="noopener">Cowsmo</a></td>
+          </tr>
+          <tr>
+            <td>Competing at the Royal — what judges look for</td>
+            <td>Carscadden + Royal judge panel</td>
+            <td><a href="https://farmersforum.com/competing-at-the-royal-winter-fair-heres-what-the-judges-are-looking-for/" target="_blank" rel="noopener">Farmers Forum</a></td>
+          </tr>
+          <tr>
+            <td>Creating and choosing your show heifer</td>
+            <td>Carscadden calf selection + genomics</td>
+            <td><a href="https://www.agproud.com/articles/20048-creating-and-choosing-your-show-heifer" target="_blank" rel="noopener">Ag Proud</a></td>
+          </tr>
+          <tr>
+            <td>5 tips for great-looking show heifer hair</td>
+            <td>Topline / belly hair system</td>
+            <td><a href="https://www.agproud.com/articles/37750-5-tips-for-great-looking-show-heifer-hair-from-top-to-bottom" target="_blank" rel="noopener">Ag Proud</a></td>
+          </tr>
+          <tr>
+            <td>Opsal-JH Genetics — Cowsmo</td>
+            <td>2024 WDE Premier Breeder/Exhibitor Heifer Show</td>
+            <td><a href="https://cowsmo.com/news/opsal-jh-genetics-on-the-journey-with-brown-swiss/" target="_blank" rel="noopener">Cowsmo</a></td>
+          </tr>
+          <tr>
+            <td>$99 Bolus That Protected Petitclerc’s Royal Run</td>
+            <td>Royal string health monitoring</td>
+            <td><a href="https://www.thebullvine.com/technology/the-99-bolus-that-protected-ferme-petitclercs-royal-winter-fair-run/" target="_blank" rel="noopener">Bullvine</a></td>
+          </tr>
+          <tr>
+            <td>Passion for cows… banner days — Farmshine</td>
+            <td>Ostrom / Vosters — “starts 9 months before birth”</td>
+            <td><a href="https://farmshine.news/2025/10/24/passion-for-cows-and-team-work-result-in-banner-days/" target="_blank" rel="noopener">Farmshine</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Deep technical</h2>
+      <table>
+        <thead><tr><th>Article</th><th>Use for</th><th>Link</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Maternity pen, not fitting chute — Bullvine</td>
+            <td>IgG gap, silhouette, FE tier, BCS</td>
+            <td><a href="https://www.thebullvine.com/management/why-your-show-heifer-development-program-starts-in-the-maternity-pen-not-the-fitting-chute-the-28-igg-gap-that-decides-the-class/" target="_blank" rel="noopener">Bullvine</a></td>
+          </tr>
+          <tr>
+            <td>Feed to Win — Bullvine</td>
+            <td>Stage nutrition birth → yearling</td>
+            <td><a href="https://www.thebullvine.com/management/nutrition/feed-to-win-how-to-maximize-your-dairy-show-heifers-potential/" target="_blank" rel="noopener">Bullvine</a></td>
+          </tr>
+          <tr>
+            <td>Optimizing feeding programs for show heifers</td>
+            <td>Growth-stage strategies</td>
+            <td><a href="https://www.thebullvine.com/news/optimizing-feeding-programs-for-show-heifers-growth-stage-strategies-for-top-performance/" target="_blank" rel="noopener">Bullvine</a></td>
+          </tr>
+          <tr>
+            <td>Breeding for the Win (Derby → WDE)</td>
+            <td>Frame without overcondition</td>
+            <td><a href="https://www.thebullvine.com/dairy-cattle-breeding-strategies/breeding-for-the-win-from-kentucky-derby-champions-to-world-dairy-expo-grand-champions/" target="_blank" rel="noopener">Bullvine</a></td>
+          </tr>
+          <tr>
+            <td>How do Wisconsin cows earn their crowns?</td>
+            <td>Fitter + showman on Expo shavings</td>
+            <td><a href="https://www.channel3000.com/madison-magazine/how-do-wisconsin-cows-earn-their-crowns/article_e098635c-7e55-4de4-b243-d6defaa7efd2.html" target="_blank" rel="noopener">Madison Magazine</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Official manuals</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Journey to the Ring</h3>
+          <p>Holstein Canada — select, feed, train, clip, fill, ethics.</p>
+          <p><a href="https://www.holstein.ca/PublicContent/PDFS/JourneyToTheRing_EN.pdf" target="_blank" rel="noopener">Download PDF</a></p>
+        </div>
+        <div class="card">
+          <h3>Leading to Win / Showmanship</h3>
+          <p>Holstein Canada — ring craft + discriminations.</p>
+          <p><a href="https://www.holstein.ca/PublicContent/PDFS/EN/ShowmanshipLeadingToWin.pdf" target="_blank" rel="noopener">Download PDF</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOURNALS -->
+    <section id="journals" class="panel" role="tabpanel">
+      <p style="color:var(--mist)">Peer-reviewed anchors elite barns use. Science sets the floor; athletes need the ceiling.</p>
+      <table>
+        <thead><tr><th>Paper</th><th>Journal</th><th>Takeaway for show heifers</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Lombard et al. 2020 — Consensus passive immunity</td>
+            <td>J. Dairy Sci. 103:7611–7624 · <a href="https://doi.org/10.3168/jds.2019-17955" target="_blank" rel="noopener">doi</a></td>
+            <td>Excellent ≥25 g/L IgG; herd ≥40% excellent, &lt;10% poor</td>
+          </tr>
+          <tr>
+            <td>Hoffman / KSU — 100% vs 115% of NRC nutrients</td>
+            <td>J. Dairy Sci. + KSU reports · <a href="https://doi.org/10.3168/jds.s0022-0302(93)77381-6" target="_blank" rel="noopener">doi</a></td>
+            <td>Proportional nutrient increase → more skeletal size without excess fat</td>
+          </tr>
+          <tr>
+            <td>Heinrichs / Penn State heifer growth monitoring</td>
+            <td>Extension + JDS growth literature</td>
+            <td>Track height + weight; commercial floor ≠ show BCS target</td>
+          </tr>
+          <tr>
+            <td>Godden et al. — Colostrum management reviews</td>
+            <td>J. Dairy Sci. colostrum literature</td>
+            <td>Timing + volume + quality; tube when bottle burns the 0–2 hr window</td>
+          </tr>
+          <tr>
+            <td>NASEM 2021 Dairy Cattle Nutrient Requirements</td>
+            <td>National Academies</td>
+            <td>Protein/energy shift near mature size — yearling fattening on old ration</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="callout info">
+        <strong>Journal vs tanbark</strong>
+        Commercial papers optimize 22–24 mo calving and milk. Elite show programs use the same IgG / rumen / skeletal biology — then overlay individual rations, hair protocols, and national calendars. Bigger ADG ≠ fatter for the ring.
+      </div>
+    </section>
+
+    <!-- CALENDAR -->
+    <section id="calendar" class="panel" role="tabpanel">
+      <h2>National calendar thinking</h2>
+      <p style="color:var(--mist)">Pattern from Triple-T, Reyncrest, Charlyn, Benbie: most elite Holstein/Jersey heifer banners are fall-loaded (WDE late Sept/early Oct; Royal mid-Nov). Spring shows are checkpoints, not the peak.</p>
+      <table>
+        <thead><tr><th>Phase</th><th>Window</th><th>Elite focus</th></tr></thead>
+        <tbody>
+          <tr><td>Dam / dry cow</td><td>−9 to 0 mo</td><td>Colostrum quality starts here</td></tr>
+          <tr><td>Day 0–7</td><td>Birth week</td><td>Brix, 2-hr feed, serum check, clean dry air</td></tr>
+          <tr><td>Wean → 6 mo</td><td>Rumen build</td><td>Starter + forage; butyrate for papillae; no chronic fill</td></tr>
+          <tr><td>6–12 mo</td><td>Frame months</td><td>Condition pens; weigh feed; monthly height/weight/BCS</td></tr>
+          <tr><td>12–16 mo</td><td>Yearling leak zone</td><td>Drop energy density; protect mammary</td></tr>
+          <tr><td>T−8 weeks</td><td>National prep</td><td>Foot trim #1; hair intensity; condition groups locked</td></tr>
+          <tr><td>T−2 weeks</td><td>Lock-in</td><td>Foot trim #2; water schedule; haul health monitoring</td></tr>
+          <tr><td>WDE / Royal week</td><td>Show</td><td>Wash/clip/fill; ethics; present locomotion + balance</td></tr>
+        </tbody>
+      </table>
+      <div class="grid-2">
+        <div class="card">
+          <h3>World Dairy Expo</h3>
+          <p>Madison, WI — typically first full week of October. Supreme Heifer is the global heifer standard. Study heifer-day placings on Cowsmo yearly.</p>
+        </div>
+        <div class="card">
+          <h3>Royal Agricultural Winter Fair</h3>
+          <p>Toronto — typically mid-November. National Holstein heifer day + Supreme Heifer. Holstein Canada rules + 1.5" topline enforcement are the Canadian ethic baseline.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Compiled Jul 2026 · Cross-check show ethics and hair-height rules for your association before every national.
+    </footer>
+  </main>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const panels = document.querySelectorAll('.panel');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const id = tab.dataset.tab;
+        tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+        panels.forEach((p) => p.classList.toggle('active', p.id === id));
+        history.replaceState(null, '', '#' + id);
+      });
+    });
+    const hash = location.hash.slice(1);
+    if (hash) {
+      const match = document.querySelector('.tab[data-tab="' + hash + '"]');
+      if (match) match.click();
+    }
+  </script>
+</body>
+</html>
